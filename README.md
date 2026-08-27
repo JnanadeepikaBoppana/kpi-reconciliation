@@ -116,7 +116,7 @@ README.md
 ## Dashboard
 
 **Page 1 — The disagreement:** naive vs governed counts side by side.
-![Disagreement](dashboard/page1_disagreement.png)
+![Disagreement](Dashboard/page1_disagreement.png)
 
 **Page 2 — Finance reconciliation waterfall:** how 328 became 278.
-![Waterfall](dashboard/page2_waterfall.png)
+![Waterfall](Dashboard/page2_waterfall.png)
