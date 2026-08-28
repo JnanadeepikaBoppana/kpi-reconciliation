@@ -3,7 +3,7 @@
 **Three teams. Three "active customer" numbers. None of them agreed.**
 This project reconciles conflicting KPI definitions across marketing, finance, and product data, separates *legitimate* definitional differences from *actual* data errors, and builds one governed, validated, trustworthy set of numbers.
 
-> **A note on the data:** I generated a synthetic dataset with realistic data-quality problems deliberately seeded into it (duplicate customer identities, refund-timing drift, a timezone defect, missing records, non-sale orders). Using seeded errors means I can **validate my reconciliation against a known ground truth** — I planted exactly 80 duplicate identities, so I can prove my logic caught all 80. The analysis, SQL, and reasoning are the real work; the rows are constructed so that work is verifiable.
+> **A note on the data:** I generated a synthetic dataset with realistic data-quality problems deliberately seeded into it (duplicate customer identities, refund-timing drift, a timezone defect, missing records, non-sale orders). Using seeded errors means I can **validate my reconciliation against a known ground truth** - I planted exactly 80 duplicate identities, so I can prove my logic caught all 80. The analysis, SQL, and reasoning are the real work; the rows are constructed so that work is verifiable.
 
 ---
 
@@ -32,9 +32,9 @@ In leadership meetings the three numbers disagree, everyone assumes someone's da
 
 ### The key insight
 
-**After cleaning, the numbers still disagree — and the spread got *wider*, not narrower.**
+**After cleaning, the numbers still disagree - and the spread got *wider*, not narrower.**
 
-That is the correct outcome. Reconciliation is **not** about forcing three numbers into one. The three definitions genuinely measure different things: a customer who reads every email but hasn't purchased in a year truly *is* marketing-active and truly *isn't* finance-active. Both are right. What was actually broken were the hidden data errors underneath — and those I fixed. The remaining disagreement is real and expected, and I documented exactly why.
+That is the correct outcome. Reconciliation is **not** about forcing three numbers into one. The three definitions genuinely measure different things: a customer who reads every email but hasn't purchased in a year truly *is* marketing-active and truly *isn't* finance-active. Both are right. What was actually broken were the hidden data errors underneath and those I fixed. The remaining disagreement is real and expected, and I documented exactly why.
 
 ---
 
@@ -42,17 +42,17 @@ That is the correct outcome. Reconciliation is **not** about forcing three numbe
 
 All five were found during profiling, before any fixing:
 
-1. **80 duplicate customer identities** — 1,080 accounts represented only 1,000 real people. Counting `customer_id` instead of `customer_unique_id` double-counted 80 customers and exposed **$34K in sales to misattribution**.
-2. **Non-sale orders counted as sales** — ~12% of orders were `canceled` or `unavailable`, not real revenue, but still sat in the orders table.
-3. **Refund-timing drift** — refunds were recorded 10–40 days after purchase, so a Q2 sale could be refunded in Q3. "Paid this quarter" required a deliberate net-of-refunds decision.
-4. **Missing email data** — 306 of 1,000 customers had no email records at all. A naive `INNER JOIN` would silently drop them; "no email record" had to be treated as *not active*, not as an error.
-5. **Timezone defect** — login timestamps were stored in US/Pacific while every other source was UTC. **540 login records fell in a different calendar month** once corrected, a defect the product team's raw report couldn't see.
+1. **80 duplicate customer identities** - 1,080 accounts represented only 1,000 real people. Counting `customer_id` instead of `customer_unique_id` double-counted 80 customers and exposed **$34K in sales to misattribution**.
+2. **Non-sale orders counted as sales** - ~12% of orders were `canceled` or `unavailable`, not real revenue, but still sat in the orders table.
+3. **Refund-timing drift** - refunds were recorded 10–40 days after purchase, so a Q2 sale could be refunded in Q3. "Paid this quarter" required a deliberate net-of-refunds decision.
+4. **Missing email data** - 306 of 1,000 customers had no email records at all. A naive `INNER JOIN` would silently drop them; "no email record" had to be treated as *not active*, not as an error.
+5. **Timezone defect** - login timestamps were stored in US/Pacific while every other source was UTC. **540 login records fell in a different calendar month** once corrected, a defect the product team's raw report couldn't see.
 
 ---
 
 ## The finance reconciliation (328 → 278)
 
-I decomposed the finance drop into named, quantified causes. The bridge counts *whether each person still qualifies* at each stage — not raw order removals — so a customer with one refunded and one clean order is correctly kept.
+I decomposed the finance drop into named, quantified causes. The bridge counts *whether each person still qualifies* at each stage - not raw order removals — so a customer with one refunded and one clean order is correctly kept.
 
 | Stage | Count | Change |
 |---|---|---|
@@ -88,9 +88,9 @@ Before sharing any number, I built a **5-check validation suite** so every figur
 
 ## Tools & skills
 
-- **PostgreSQL** — multi-table joins, anti-joins, CTEs, window functions, `COUNT(DISTINCT CASE WHEN…)`, data profiling, validation
-- **Power BI** — DAX measures, waterfall visualization, KPI cards, data modeling
-- **Data governance** — metric definition, reconciliation, edge-case documentation
+- **PostgreSQL** - multi-table joins, anti-joins, CTEs, window functions, `COUNT(DISTINCT CASE WHEN…)`, data profiling, validation
+- **Power BI** - DAX measures, waterfall visualization, KPI cards, data modeling
+- **Data governance** - metric definition, reconciliation, edge-case documentation
 
 ---
 
