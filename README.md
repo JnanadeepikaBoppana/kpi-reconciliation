@@ -70,7 +70,7 @@ I decomposed the finance drop into named, quantified causes. The bridge counts *
 3. A **sale** = `delivered` or `shipped` only.
 4. **Paid this quarter** = a Q2 sale not refunded as of the as-of date (net-of-refunds).
 
-These are captured in a **metric catalog** documenting each KPI's definition, source of truth, window, and edge cases — the document that stops the argument.
+These are captured in a **[metric catalog](metric_catalog.pdf)** documenting each KPI's definition, source of truth, window, and edge cases — the document that stops the argument.
 
 ---
 
@@ -97,14 +97,14 @@ Before sharing any number, I built a **5-check validation suite** so every figur
 ## Repo contents
 
 ```
-/data                    six seeded CSV files (customers, orders, payments, refunds, email_engagement, logins)
-/sql
+Data/                    six seeded CSV files (customers, orders, payments, refunds, email_engagement, logins)
+SQL/
   00_setup.sql           table creation + row-count check
   01_profiling.sql       finding the data-quality issues
   02_definitions.sql     naive vs governed definitions for all three metrics
   03_validation.sql      the 5-check validation suite
   04_reconciliation.sql  the finance bridge (328 → 278) + cross-cutting findings
-/dashboard
+Dashboard/
   page1_disagreement.png
   page2_waterfall.png
 metric_catalog.pdf       definitions, sources, and edge cases per KPI
